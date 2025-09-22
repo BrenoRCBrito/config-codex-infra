@@ -1,0 +1,1 @@
+CREATE DATABASE config_codex_core;

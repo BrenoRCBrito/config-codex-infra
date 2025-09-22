@@ -1,0 +1,21 @@
+services:
+  postgres:
+    build:
+      context: .
+      dockerfile: postgres.dockerfile
+    restart: always
+    # set shared memory limit when using docker compose
+    shm_size: 128mb
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-123456}
+    ports:
+      - 5432:5432
+  redis:
+    build:
+      context: .
+      dockerfile: redis.dockerfile
+    restart: always
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-123456}
+    ports:
+      - 6379:6379
